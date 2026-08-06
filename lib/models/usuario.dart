@@ -1,4 +1,4 @@
-class Usuario {
+abstract class Usuario {
 
   int _idUsuario;
   String _nomeUsuario;
@@ -28,4 +28,8 @@ class Usuario {
       print('Erro: a senha deve ter 6 ou mais caracteres.');
     }
   }
+
+  void exibirMenu();
+  void gerenciarContas();
+
 }
