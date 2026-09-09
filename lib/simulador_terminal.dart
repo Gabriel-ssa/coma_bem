@@ -1,10 +1,6 @@
 import 'dart:io';
-import 'models/usuario.dart';
-import 'models/cliente.dart';
-import 'models/dono_restaurante.dart';
 
 void main(){
-  List<Usuario> usuariosCadastrados = [];
   bool sistemaRodando = true;
 
   print('=== BEM-VINDO AO SIMULDOR DE OBJETOS COMA BEM ===');
@@ -23,14 +19,14 @@ void main(){
       case '1':
         print('\n--- CADASTRO DE CLIENTE ---');
         stdout.write('Digite o nome do Cliente: ');
-        String? nomeCliente = stdin.readLineSync();
+        stdin.readLineSync();
         print('Ops, a lógica do Desafio 1 ainda não foi feita!');
         break;
       
       case '2':
         print('\n--- CADASTRO DE ADMINISTRADOR ---');
         stdout.write('Digite o nome do Administrador: ');
-        String? nomeAdmin = stdin.readLineSync();
+        stdin.readLineSync();
         print('Ops, a lógica do Desafio 2 ainda não foi feita!');
         break;
       

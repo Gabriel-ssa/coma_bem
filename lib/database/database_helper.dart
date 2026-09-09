@@ -25,8 +25,35 @@ class DatabaseHelper {
     await db.execute('''
       CREATE TABLE usuario (
         usu_id_usuario INTEGER PRIMARY KEY AUTOINCREMENT,
+        usu_nm_usuario TEXT,
         usu_tx_email TEXT NOT NULL UNIQUE,
         usu_tx_senha TEXT NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE restaurante (
+        res_id_restaurante INTEGER PRIMARY KEY AUTOINCREMENT,
+        res_nm_restaurante TEXT NOT NULL,
+        res_nu_latitude TEXT NOT NULL,
+        res_nu_longitude TEXT NOT NULL,
+        res_ds_tipo_culinaria TEXT NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE prato (
+        pra_id_prato INTEGER PRIMARY KEY AUTOINCREMENT,
+        pra_nm_prato TEXT NOT NULL,
+        pra_im_foto TEXT,
+        pra_id_restaurante INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE avaliacao (
+        avl_id_avaliacao INTEGER PRIMARY KEY AUTOINCREMENT,
+        avl_nu_ranking INTEGER NOT NULL,
+        avl_tx_recomendacao TEXT NOT NULL,
+        avl_id_prato INTEGER NOT NULL,
+        avl_id_usuario INTEGER NOT NULL
       )
     ''');
   }
@@ -71,13 +98,15 @@ class DatabaseHelper {
     );
   } 
   
-  Future<void> inserirRestaurante(Map<String, dynamic> dadosRestaurante) async {
+  Future<int> inserirRestaurante(Map<String, dynamic> dadosRestaurante) async {
     try {
       Database db = await bancoDeDados;
       int idGerado = await db.insert('restaurante', dadosRestaurante);
       print('Sucesso; Restaurante cadastrado com o ID $idGerado');
+      return idGerado;
     } catch (erro) {
       print('Erro ao tentar cadastrar restaurante: $erro');
+      rethrow;
     }
   }
   
